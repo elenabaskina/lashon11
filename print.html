@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>דף עבודה</title>
+<style>
+@page{size:A4;margin:16mm 14mm}
+:root{--kal:#2563eb;--nif:#0e8aa8;--pie:#8b3fd9;--pua:#c02ab8;--hif:#e2580c;--huf:#b7791f;--hit:#15924b;--blue:#1d4ed8;--red:#d1291d}
+*{box-sizing:border-box}
+body{font-family:"Segoe UI",Arial,sans-serif;color:#1a1d24;font-size:12.5pt;line-height:1.55;margin:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+h1{font-size:22pt;margin:0 0 2mm;color:var(--blue)}
+.sub{color:#5b6170;font-size:10.5pt;margin-bottom:5mm;border-bottom:2px solid var(--blue);padding-bottom:3mm}
+h2{font-size:15pt;margin:6mm 0 2mm;color:var(--blue);break-after:avoid}
+h3{font-size:13pt;margin:4mm 0 1.5mm;break-after:avoid}
+.chunk{break-inside:avoid;margin-bottom:3mm}
+.r{color:var(--blue);font-weight:800}.a{color:var(--red);font-weight:800}
+.big{font-size:1.2em;font-weight:700}
+.ex{background:#f2f4f8;border-radius:6px;padding:2mm 3mm;margin:1.5mm 0}
+.tip{background:#fff3a8;border-radius:6px;padding:2mm 3mm;font-weight:600;margin:2mm 0}
+table{border-collapse:collapse;width:100%;font-size:11pt;margin:2mm 0;break-inside:avoid}
+th,td{border:1px solid #c9ccd3;padding:1.5mm 2mm;text-align:start;vertical-align:top}
+th{background:#eef0f4}
+.chip{display:inline-block;border-radius:4px;padding:0 1.5mm;font-weight:700;color:#fff;font-size:.92em;white-space:nowrap}
+.k1{background:var(--kal)}.k2{background:var(--nif)}.k3{background:var(--pie)}.k4{background:var(--pua)}.k5{background:var(--hif)}.k6{background:var(--huf)}.k7{background:var(--hit)}
+.steps{padding-inline-start:6mm}.steps li{margin:1mm 0}
+.q{break-inside:avoid;margin:0 0 4mm;padding-bottom:2mm;border-bottom:1px dashed #d5d7dc}
+.q .n{display:inline-block;min-width:7mm;font-weight:800;color:var(--blue)}
+.q ol{list-style:none;padding:0;margin:1.5mm 0 0;display:grid;grid-template-columns:1fr 1fr;gap:1mm 6mm}
+.q li:before{content:attr(data-l) ") ";font-weight:700}
+.line{border-bottom:1px solid #9aa0aa;height:7mm;margin-top:1mm}
+.page{break-before:page}
+.key{font-size:11pt}.key .q{margin-bottom:2.5mm}
+.name{display:flex;gap:10mm;margin-bottom:4mm;font-size:11pt}.name span{flex:1;border-bottom:1px solid #9aa0aa;padding-bottom:1mm}
+.foot{color:#5b6170;font-size:9pt;margin-top:6mm}
+</style>
+</head>
+<body>
+<div id="out"></div>
+<script src="data.js"></script>
+<script>
+{
+const id=new URLSearchParams(location.search).get('t')||'root';
+const t=T.find(x=>x.id===id)||T[0];
+const qs=Q.filter(q=>q.c===t.id).concat([{q:t.k.q,o:t.k.o,e:t.k.e}]);
+// stable "shuffle" so the sheet and the answer key agree
+let seed=[...t.id].reduce((a,c)=>a*31+c.charCodeAt(0),7)>>>0;
+const rnd=()=>{seed=(seed*1103515245+12345)>>>0;return seed/4294967296};
+const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const L='אבגד';
+const items=sh(qs).map(q=>{const o=sh(q.o.map((x,i)=>({x,r:i===0})));return {q:q.q,o,e:q.e,ans:o.findIndex(v=>v.r)}});
+document.title=`לשון י״א – ${t.t}`;
+const idx=T.indexOf(t)+1;
+document.getElementById('out').innerHTML=`
+<h1>${t.t}</h1>
+<div class="sub">לשון י״א · פועל ושם · נושא ${idx} מתוך ${T.length} · הסבר, ${items.length} תרגילים ודף תשובות</div>
+<div class="name"><span>שם:</span><span>תאריך:</span></div>
+<h2>חלק א – הסבר</h2>
+${t.c.map(c=>`<div class="chunk"><h3>${c.h}</h3>${c.b}</div>`).join('')}
+<h2 class="page">חלק ב – תרגילים</h2>
+<p>הקיפו את התשובה הנכונה. בשורה שמתחת כתבו במילים שלכם למה.</p>
+${items.map((q,i)=>`<div class="q"><span class="n">${i+1}.</span> ${q.q}<ol>${q.o.map((v,j)=>`<li data-l="${L[j]}">${v.x}</li>`).join('')}</ol><div class="line"></div></div>`).join('')}
+<div class="page key"><h2>דף תשובות והסברים</h2>
+${items.map((q,i)=>`<div class="q"><span class="n">${i+1}.</span> <b>${L[q.ans]}) ${q.o[q.ans].x}</b> – ${q.e}</div>`).join('')}
+<p class="foot">התוכן הוכן כעזר לימודי. כדאי לבדוק אותו מול המורה ומול חומר הבגרות הרשמי.</p></div>`;
+}
+</script>
+</body>
+</html>

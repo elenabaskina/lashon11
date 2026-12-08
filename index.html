@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>לשון י״א – פועל ושם</title>
+<meta name="claude:search" content="דף תרגול אינטראקטיבי בעברית להכנה לבגרות בלשון, כיתה י״א: שורש ובניין, גזרות, בינוני, שם הפועל ושם הפעולה, פעיל וסביל, משקלים, דרכי תצורה, צורנים ושם המספר. כולל הסבר קולי לכל נושא ואחריו תרגילים (128 שאלות), שיעורים קצרים, כרטיסיות זיכרון, משחק זוגות, טבלת בניינים להשלמה ומבחן עם הסברים. מעוצב כמו לוח מחיק עם טושים כחול ואדום, עם טיימר מיקוד והתאמה ללומדים עם קשב וריכוז.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;800&family=Assistant:wght@400;600;700&display=swap">
+<style>
+/* VOICE: a calm, encouraging study coach – short sentences, one idea at a time.
+   IDEA: the classroom whiteboard – root letters in blue marker, added letters in red, key rules on yellow sticky notes.
+   PICTURE: the "word machine" – root tiles כ-ת-ב that keep rebuilding into new words, letters coloured by role.
+   COLOUR and TYPE: whiteboard white / night board, blue marker, red marker, sticky-note yellow; Rubik headings, Assistant text.
+   LAYOUT: sticky top bar (points, timer, focus), tab row, one card at a time; stacks to one column on phones. */
+:root{color-scheme:light dark;
+--bg:light-dark(#f7f7f3,#12161d);--card:light-dark(#ffffff,#1a1f29);--ink:light-dark(#1a1d24,#eceff4);--mute:light-dark(#5b6170,#a3abba);
+--line:light-dark(#e2e2da,#2b323e);--blue:light-dark(#1d4ed8,#86a8ff);--red:light-dark(#d1291d,#ff8a80);--note:#ffe45c;--noteink:#2a2200;
+--ok:light-dark(#11804a,#5be39a);--okbg:light-dark(#e3f6ea,#123322);--bad:light-dark(#c3261d,#ff8f86);--badbg:light-dark(#fde8e6,#3a1714);
+--kal:#2563eb;--nif:#0e8aa8;--pie:#8b3fd9;--pua:#c02ab8;--hif:#e2580c;--huf:#b7791f;--hit:#15924b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Assistant,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+body.big{font-size:20px}
+h1,h2,h3{font-family:Rubik,Assistant,sans-serif;line-height:1.15;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(30px,5vw,46px);font-weight:800}h2{font-size:clamp(24px,3.4vw,32px)}h3{font-size:20px}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:12px;border:2px solid var(--line);background:var(--card);padding:6px 16px;font-weight:600}
+button:hover{border-color:var(--blue)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.pri{background:var(--blue);border-color:var(--blue);color:#fff}
+.pri:hover{filter:brightness(1.08)}
+input,select{min-height:44px;border:2px solid var(--line);border-radius:10px;background:var(--card);padding:4px 10px;font-size:17px}
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:8px max(4vw,14px);max-width:1240px;margin:auto}
+.brand{font-family:Rubik;font-weight:800;font-size:19px;margin-inline-end:auto}
+.brand b{color:var(--red)}
+.xp{display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px}
+.xp .m{width:110px;height:10px;border-radius:9px;background:var(--line);overflow:hidden}
+.xp .m i{display:block;height:100%;background:var(--blue);width:0;transition:width .4s}
+.timer{display:flex;align-items:center;gap:6px}
+.ring{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--red) var(--p,0%),var(--line) 0)}
+.ring span{width:34px;height:34px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-size:12px;font-weight:700}
+.timer button,.tg{padding:4px 12px;font-size:15px}
+.tg[aria-pressed=true]{background:var(--note);color:var(--noteink);border-color:var(--note)}
+nav.tabs{display:flex;gap:6px;overflow-x:auto;padding:0 max(4vw,14px) 8px;max-width:1240px;margin:auto;scrollbar-width:thin}
+nav.tabs a{flex:none;text-decoration:none;color:var(--ink);padding:8px 14px;border-radius:999px;border:2px solid var(--line);font-weight:600;font-size:15px}
+nav.tabs a[aria-current=page]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+main{max-width:1240px;margin:auto;padding:clamp(18px,3vw,40px) max(4vw,14px) 80px}
+.view{display:none}.view.on{display:block}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(18px,3vw,40px);align-items:center}
+.lead{font-size:19px;color:var(--mute);max-width:36em}
+.board{background:var(--card);border:3px solid light-dark(#cfd2d8,#353d4b);border-radius:18px;padding:clamp(16px,3vw,32px);box-shadow:0 14px 0 -6px light-dark(#d9dbe0,#0b0e13),0 18px 40px -20px #0006;position:relative}
+.board:after{content:"";position:absolute;inset-inline:18%;bottom:-16px;height:8px;border-radius:4px;background:light-dark(#b9bdc6,#3a4352)}
+.tiles{display:flex;justify-content:center;gap:clamp(6px,1.4vw,12px);direction:rtl;min-height:96px;flex-wrap:wrap}
+.tile{width:clamp(54px,9vw,82px);height:clamp(66px,11vw,96px);border-radius:12px;display:grid;place-items:center;font:800 clamp(30px,5.6vw,50px)/1 Rubik,sans-serif;border:3px solid currentColor;color:var(--blue);background:light-dark(#eef3ff,#18233d);animation:pop .45s both}
+.tile.add{color:var(--red);background:light-dark(#fff0ee,#3a1a17);border-style:dashed}
+@keyframes pop{from{transform:translateY(-14px) scale(.85);opacity:0}}
+@media(prefers-reduced-motion:reduce){.tile{animation:none}.xp .m i{transition:none}}
+.formula{text-align:center;margin-top:16px;font-size:18px}
+.formula .lbl{display:inline-block;background:var(--note);color:var(--noteink);border-radius:6px;padding:0 8px;font-weight:700}
+.legend{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;font-size:14px;color:var(--mute);margin-top:10px}
+.legend b{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-inline-end:4px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.grid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.topic{display:flex;gap:10px;align-items:center;text-align:start;justify-content:flex-start;padding:12px 14px;width:100%}
+.topic .ck{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:14px}
+.topic.done .ck{background:var(--ok);border-color:var(--ok);color:#fff}
+.sec{margin-top:clamp(28px,4vw,48px)}
+.tip{background:var(--note);color:var(--noteink);border-radius:4px 14px 14px 14px;padding:12px 16px;font-weight:600;transform:rotate(-.4deg);box-shadow:0 6px 14px -8px #0007}
+.learn{display:grid;grid-template-columns:260px minmax(0,1fr);gap:20px;align-items:start}
+.side{display:grid;gap:6px;position:sticky;top:120px}
+.side button{justify-content:flex-start;text-align:start;display:flex;gap:8px;align-items:center;font-size:15px;padding:6px 12px}
+.side button[aria-current=true]{border-color:var(--blue);background:light-dark(#eef3ff,#18233d)}
+.side .ck{width:20px;height:20px;font-size:12px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,34px);min-height:340px;display:flex;flex-direction:column}
+.card .body{flex:1;font-size:1.05em}
+.card .body p{margin:.4em 0 .8em;max-width:62ch}
+.dots{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+.dots i{width:28px;height:8px;border-radius:9px;background:var(--line)}
+.dots i.on{background:var(--blue)}.dots i.past{background:color-mix(in srgb,var(--blue) 45%,var(--line))}
+.nav2{display:flex;justify-content:space-between;gap:10px;margin-top:20px;flex-wrap:wrap}
+.r{color:var(--blue);font-weight:800}.a{color:var(--red);font-weight:800}
+.big{font-family:Rubik;font-size:1.5em;font-weight:700}
+.ex{background:light-dark(#f2f4f8,#212734);border-radius:12px;padding:10px 14px;margin:8px 0}
+table{border-collapse:collapse;width:100%;font-size:16px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:start;vertical-align:top}
+th{background:light-dark(#f0f1f4,#222836);font-family:Rubik;font-weight:600}
+.chip{display:inline-block;border-radius:8px;padding:0 8px;font-weight:700;color:#fff;font-size:.92em;white-space:nowrap}
+.k1{background:var(--kal)}.k2{background:var(--nif)}.k3{background:var(--pie)}.k4{background:var(--pua)}.k5{background:var(--hif)}.k6{background:var(--huf)}.k7{background:var(--hit)}
+.steps{list-style:none;padding:0;margin:0;display:grid;gap:8px;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:36px minmax(0,1fr);gap:10px;align-items:start;background:light-dark(#f2f4f8,#212734);border-radius:12px;padding:10px 12px}
+.steps li:before{content:counter(s);width:32px;height:32px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:800;font-family:Rubik}
+.opts{display:grid;gap:10px;margin:14px 0}
+.opts button{text-align:start;justify-content:flex-start;padding:10px 16px;font-size:1.02em}
+.opts button.right{background:var(--okbg);border-color:var(--ok)}
+.opts button.wrong{background:var(--badbg);border-color:var(--bad)}
+.fb{border-radius:12px;padding:12px 16px;margin-top:6px}
+.fb.good{background:var(--okbg);color:var(--ok)}.fb.no{background:var(--badbg);color:var(--bad)}
+.fb p{color:var(--ink);margin:.3em 0 0}
+.flash{min-height:260px;border-radius:18px;border:3px solid var(--blue);background:var(--card);display:grid;place-items:center;text-align:center;padding:24px;cursor:pointer;font-size:1.25em;width:100%}
+.flash.back{border-color:var(--red);background:light-dark(#fff7f6,#2a1a19)}
+.flash small{display:block;color:var(--mute);font-size:.6em;margin-top:12px;font-weight:400}
+.cats{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 16px}
+.cats button{font-size:14px;padding:4px 12px;min-height:38px}
+.cats button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.mem{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:760px}
+.mem button{aspect-ratio:4/3;min-height:70px;font-size:clamp(15px,2.4vw,21px);border-width:3px;padding:6px;line-height:1.25}
+.mem button.hid{background:repeating-linear-gradient(45deg,light-dark(#e7ecf8,#1c2436) 0 10px,light-dark(#dfe6f6,#202a3f) 10px 20px);color:transparent}
+.mem button.open{border-color:var(--blue)}
+.mem button.ok{border-color:var(--ok);background:var(--okbg);color:var(--ok);cursor:default}
+.tbl input{width:100%;min-width:6em;font-size:16px;text-align:center}
+.tbl input.good{border-color:var(--ok);background:var(--okbg)}.tbl input.no{border-color:var(--bad);background:var(--badbg)}
+.tbl td{text-align:center;font-size:18px}.tbl td:first-child{text-align:start}
+.stat{font-family:Rubik;font-weight:700;font-size:18px}
+.toast{position:fixed;bottom:18px;inset-inline-start:50%;transform:translateX(50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .25s;z-index:50}
+.toast.on{opacity:1}
+.over{position:fixed;inset:0;background:#000a;display:none;place-items:center;z-index:60;padding:16px}
+.over.on{display:grid}
+.over .card{max-width:520px;min-height:0;text-align:center}
+.scroll{overflow-x:auto}
+body.focus .hero,body.focus .sec.more,body.focus .side,body.focus nav.tabs{display:none}
+body.focus .learn{grid-template-columns:minmax(0,1fr)}
+body.focus main{max-width:820px}
+.mute{color:var(--mute)}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.learn{grid-template-columns:minmax(0,1fr)}.side{position:static;display:flex;overflow-x:auto;gap:6px;padding-bottom:4px}.side button{flex:none}}
+@media(max-width:600px){table{font-size:14px}.mem{grid-template-columns:repeat(3,minmax(0,1fr))}.xp .m{width:70px}.brand{font-size:16px;width:100%}
+.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+.stages{display:flex;gap:8px;margin-bottom:10px;font-size:14px}.stages span{padding:4px 12px;border-radius:999px;border:2px solid var(--line);color:var(--mute,inherit)}.stages span.on{border-color:var(--blue);color:var(--blue);font-weight:700}.stages span.past{border-style:dashed}
+.vbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0 12px;padding:10px;border:2px dashed var(--line);border-radius:14px}.vbar.on{border-style:solid;border-color:var(--blue)}
+[data-say].on{outline:3px solid var(--blue);outline-offset:2px}.vbar select{font:inherit;padding:4px 6px;border-radius:8px}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="top">
+  <div class="bar">
+    <div class="brand">לשון י״א · <b>פועל ושם</b></div>
+    <div class="xp" title="נקודות"><span id="lvl">שלב 1</span><div class="m"><i id="xpbar"></i></div><span id="xpn">0</span></div>
+    <div class="timer">
+      <div class="ring" id="ring"><span id="tleft">10:00</span></div>
+      <select id="tmin" aria-label="אורך סבב מיקוד"><option value="10">10 דק׳</option><option value="15">15 דק׳</option><option value="20">20 דק׳</option></select>
+      <button id="tgo">התחל</button>
+    </div>
+    <button class="tg" id="tfocus" aria-pressed="false">מצב מיקוד</button>
+    <button class="tg" id="tbig" aria-pressed="false">אותיות גדולות</button>
+  </div>
+  <nav class="tabs" aria-label="אזורים">
+    <a href="#home">בית</a><a href="#learn">שיעורים</a><a href="#cards">כרטיסיות זיכרון</a><a href="#match">משחק זוגות</a><a href="#table">טבלת בניינים</a><a href="#quiz">תרגול בגרות</a><a href="#sum">דף סיכום</a>
+  </nav>
+</header>
+
+<main>
+<!-- HOME -->
+<section class="view" id="v-home">
+  <div class="hero">
+    <div>
+      <h1>מכינים בגרות בלשון – צעד קטן בכל פעם</h1>
+      <p class="lead">כל מילה בעברית בנויה כמו לגו: <span class="r">שורש</span> (המשמעות) ועוד <span class="a">תבנית</span> (בניין או משקל). כאן לומדים את כל הנושאים של פרק הפועל והשם בחתיכות קצרות, ומתרגלים עד שזה נכנס לזיכרון.</p>
+      <div class="row" style="margin-top:18px">
+        <a href="#learn"><button class="pri">להתחיל שיעור</button></a>
+        <a href="#cards"><button>5 דקות כרטיסיות</button></a>
+        <a href="#quiz"><button>מבחן קצר</button></a>
+      </div>
+    </div>
+    <div class="board" aria-live="polite">
+      <div class="tiles" id="tiles"></div>
+      <div class="formula" id="formula"></div>
+      <div class="legend"><span><b style="background:var(--blue)"></b>אות שורש</span><span><b style="background:var(--red)"></b>אות שנוספה (תבנית)</span></div>
+      <div class="row" style="justify-content:center;margin-top:12px"><button id="mnext">המילה הבאה</button><button id="mpause">עצור</button></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2>הנושאים שלך</h2>
+    <p class="mute" id="prog"></p>
+    <div class="grid2" id="tlist"></div>
+  </div>
+
+  <div class="sec more">
+    <h2>איך לומדים פה בלי להתפזר</h2>
+    <div class="grid2">
+      <div class="tip">1. מפעילים טיימר של 10 דקות (למעלה). כשהוא נגמר – הפסקה של 3 דקות. באמת.</div>
+      <div class="tip">2. נושא אחד בכל סבב. כל שיעור מחולק לכרטיסים קצרים – קוראים כרטיס, ממשיכים.</div>
+      <div class="tip">3. אחרי שיעור – כרטיסיות זיכרון של אותו נושא. מה שלא ידעת יחזור אליך שוב.</div>
+      <div class="tip">4. "מצב מיקוד" מסתיר את כל השאר ומשאיר רק את הכרטיס שמולך.</div>
+    </div>
+  </div>
+</section>
+
+<!-- LEARN -->
+<section class="view" id="v-learn">
+  <div class="learn">
+    <div class="side" id="side"></div>
+    <div class="card" id="lcard"></div>
+  </div>
+</section>
+
+<!-- CARDS -->
+<section class="view" id="v-cards">
+  <h2>כרטיסיות זיכרון</h2>
+  <p class="mute">קוראים את השאלה, עונים בראש, לוחצים על הכרטיס כדי לבדוק. מה שסימנת "עוד לא" יחזור מהר יותר. מקשים: רווח = הפוך, 1 = ידעתי, 2 = עוד לא.</p>
+  <div class="cats" id="ccats"></div>
+  <div style="max-width:640px">
+    <button class="flash" id="flash"></button>
+    <div class="row" style="margin-top:12px;justify-content:space-between">
+      <div class="row"><button class="pri" id="cyes">ידעתי</button><button id="cno">עוד לא</button></div>
+      <span class="stat" id="cstat"></span>
+    </div>
+  </div>
+</section>
+
+<!-- MATCH -->
+<section class="view" id="v-match">
+  <h2>משחק זוגות</h2>
+  <p class="mute">הופכים שני קלפים. אם הם זוג – הם נשארים פתוחים. מנסים לזכור איפה כל קלף מסתתר.</p>
+  <div class="cats" id="mcats"></div>
+  <p class="stat" id="mstat"></p>
+  <div class="mem" id="mem"></div>
+</section>
+
+<!-- TABLE -->
+<section class="view" id="v-table">
+  <h2>טבלת הבניינים – מהזיכרון</h2>
+  <p class="mute">כמה משבצות ריקות. כותבים בלי ניקוד (הבדיקה מתעלמת מניקוד). אחר כך "בדיקה".</p>
+  <div class="row" style="margin-bottom:12px"><button id="tbeasy" class="pri">קל: 7 חסרים</button><button id="tbhard">קשה: 16 חסרים</button><button id="tbcheck">בדיקה</button><button id="tbshow">הצג תשובות</button><span class="stat" id="tbstat"></span></div>
+  <div class="scroll"><table class="tbl" id="tbl"></table></div>
+</section>
+
+<!-- QUIZ -->
+<section class="view" id="v-quiz">
+  <h2>תרגול בסגנון בגרות</h2>
+  <p class="mute">בחרו נושא או "מעורב". שאלה אחת בכל פעם, עם הסבר אחרי כל תשובה.</p>
+  <div class="cats" id="qcats"></div>
+  <div class="card" id="qcard" style="max-width:820px"></div>
+</section>
+
+<!-- SUMMARY -->
+<section class="view" id="v-sum">
+  <h2>דף סיכום – הכול במקום אחד</h2>
+  <div id="sum"></div>
+</section>
+</main>
+
+<div class="over" id="over"><div class="card">
+  <h2>הפסקה!</h2>
+  <p class="big" id="brk">3:00</p>
+  <p>קומו, שתו מים, תזיזו את הגוף. לא טלפון. 3 דקות ואז חוזרים לסבב נוסף.</p>
+  <button class="pri" id="bdone">חוזרים ללמוד</button>
+</div></div>
+<div class="toast" id="toast"></div>
+
+<script src="data.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const KEY='lashon11-v1';
+const S={xp:0,done:{},box:{},best:{}};
+try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const norm=t=>String(t).replace(/[֑-ׇ]/g,'').replace(/[\s\-–־״׳"'.,]/g,'').replace(/ך/g,'כ').replace(/ם/g,'מ').replace(/ן/g,'נ').replace(/ף/g,'פ').replace(/ץ/g,'צ').replace(/[וי]/g,'');
+
+/* ---------- XP & toast ---------- */
+const toastEl=$('#toast');let tt;
+const toast=m=>{toastEl.textContent=m;toastEl.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toastEl.classList.remove('on'),1800)};
+const renderXP=()=>{$('#xpn').textContent=S.xp;$('#lvl').textContent='שלב '+(1+Math.floor(S.xp/100));$('#xpbar').style.width=(S.xp%100)+'%'};
+const addXP=(n,m)=>{const lv=Math.floor(S.xp/100);S.xp+=n;save();renderXP();toast(Math.floor(S.xp/100)>lv?'עלית שלב! כל הכבוד':`+${n} · ${m}`)};
+
+/* ---------- word machine ---------- */
+const M=[[[['כָּ',0],['תַ',0],['ב',0]],'בניין קל · עבר'],[[['נִ',1],['כְ',0],['תַּ',0],['ב',0]],'בניין נפעל · עבר'],[[['הִ',1],['כְ',0],['תִּ',0],['י',1],['ב',0]],'בניין הפעיל · עבר'],[[['הֻ',1],['כְ',0],['תַּ',0],['ב',0]],'בניין הופעל · עבר'],[[['הִ',1],['תְ',1],['כַּ',0],['תֵּ',0],['ב',0]],'בניין התפעל · עבר'],[[['מִ',1],['כְ',0],['תָּ',0],['ב',0]],'משקל מִקְטָל · שם'],[[['כְּ',0],['תִ',0],['י',1],['בָ',0],['ה',1]],'משקל קְטִילָה · שם פעולה'],[[['כַּ',0],['תָּ',0],['ב',0]],'משקל קַטָּל · בעל מקצוע']];
+let mi=0,mrun=!matchMedia('(prefers-reduced-motion: reduce)').matches,mt;
+const drawM=()=>{const [p,l]=M[mi];$('#tiles').innerHTML=p.map(([c,a],i)=>`<span class="tile${a?' add':''}" style="animation-delay:${i*70}ms">${c}</span>`).join('');$('#formula').innerHTML=`<span class="r">כ-ת-ב</span> + <span class="lbl">${l}</span> = <b class="big">${p.map(x=>x[0]).join('')}</b>`};
+const stepM=()=>{mi=(mi+1)%M.length;drawM()};
+const loopM=()=>{clearInterval(mt);if(mrun)mt=setInterval(stepM,2800);$('#mpause').textContent=mrun?'עצור':'הפעל'};
+$('#mnext').onclick=stepM;$('#mpause').onclick=()=>{mrun=!mrun;loopM()};
+
+/* ---------- home ---------- */
+const renderHome=()=>{const d=T.filter(t=>S.done[t.id]).length;$('#prog').textContent=`סיימת ${d} מתוך ${T.length} נושאים. לחיצה על נושא פותחת את השיעור.`;
+$('#tlist').innerHTML=T.map((t,i)=>`<button class="topic${S.done[t.id]?' done':''}" data-i="${i}"><span class="ck">${S.done[t.id]?'✓':i+1}</span>${t.t}</button>`).join('')};
+$('#tlist').onclick=e=>{const b=e.target.closest('button');if(!b)return;openTopic(+b.dataset.i);location.hash='learn'};
+
+/* ---------- voice (device text-to-speech) ---------- */
+const TTS='speechSynthesis' in window;let hv=null,gen=0,speaking=false;
+if(!S.rate)S.rate=0.9;
+const pickV=()=>{if(!TTS)return;const vs=speechSynthesis.getVoices();hv=vs.find(v=>/^(he|iw)/i.test(v.lang))||null};
+const plain=h=>{const d=document.createElement('div');d.innerHTML=h;return d.textContent.replace(/\s+/g,' ').trim()};
+const setSayBtn=()=>{document.querySelectorAll('[data-say]').forEach(b=>b.classList.toggle('on',speaking&&b.dataset.say===sayKey));const v=$('#vbar');if(v)v.classList.toggle('on',speaking)};
+let sayKey='';
+const stopSay=()=>{gen++;speaking=false;L.auto=false;if(TTS)speechSynthesis.cancel();setSayBtn()};
+const say=(txt,key,done)=>{if(!TTS){toast('הדפדפן הזה לא תומך בהקראה');return}
+ gen++;const g=gen;speechSynthesis.cancel();sayKey=key||'';speaking=true;setSayBtn();
+ const parts=(txt.match(/[^.!?:]+[.!?:]?/g)||[txt]).map(p=>p.trim()).filter(Boolean);let i=0;
+ const next=()=>{if(g!==gen)return;if(i>=parts.length){speaking=false;setSayBtn();if(done)done();return}
+  const u=new SpeechSynthesisUtterance(parts[i++]);u.lang='he-IL';if(hv)u.voice=hv;u.rate=S.rate;
+  u.onend=next;u.onerror=()=>{if(g===gen){speaking=false;setSayBtn()}};speechSynthesis.speak(u)};
+ setTimeout(next,60)};
+if(TTS){pickV();speechSynthesis.onvoiceschanged=()=>{pickV();if(view==='learn')renderLearn()}}
+const voiceNote=()=>!TTS?'<p class="mute" style="font-size:14px">הדפדפן הזה לא תומך בהקראה. אפשר לקרוא את הכרטיס, או לפתוח את הדף ב-Chrome או ב-Edge.</p>'
+ :(!hv?'<p class="mute" style="font-size:14px">לא נמצא במכשיר קול בעברית, אז ייתכן שההקראה תישמע לא נכון. ב-Windows: הגדרות ← שעה ושפה ← דיבור ← הוספת קולות ← עברית. ב-Android ובאייפון: הגדרות ← נגישות ← הקראה ← הוספת עברית.</p>':'');
+
+/* ---------- learn: stage 1 explanation (with voice) → stage 2 practice ---------- */
+Q.push(...T.map(t=>({id:'k'+t.id,c:t.id,q:t.k.q,o:t.k.o,e:t.k.e})));
+const L={t:0,c:0,st:'learn',auto:false,pq:[],pi:0,ps:0,pa:null,po:[],pw:[]};
+const openTopic=i=>{stopSay();L.t=i;L.c=0;L.st='learn'};
+const startPrac=list=>{stopSay();const t=T[L.t];L.st='prac';L.pq=list||shuf(Q.filter(q=>q.c===t.id));L.pi=0;L.ps=0;L.pw=[];newP()};
+const newP=()=>{L.pa=null;const q=L.pq[L.pi];if(q)L.po=shuf(q.o.map((o,i)=>({o,r:i===0})))};
+const readCard=()=>{const t=T[L.t];return (VO[t.id]&&VO[t.id][L.c])||plain(t.c[L.c].h+'. '+t.c[L.c].b)};
+const playAll=()=>{L.auto=true;const go=()=>say(readCard(),'card',()=>{if(!L.auto)return;const t=T[L.t];if(L.c<t.c.length-1){L.c++;renderLearn();go()}else{L.auto=false;renderLearn();toast('סוף ההסבר – עכשיו תרגילים')}});go()};
+const rates=[[0.75,'איטי'],[0.9,'רגיל'],[1.1,'מהיר']];
+const renderLearn=()=>{const t=T[L.t];
+$('#side').innerHTML=T.map((x,i)=>`<button data-i="${i}" aria-current="${i===L.t}"><span class="ck topic-ck" style="border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;${S.done[x.id]?'background:var(--ok);color:#fff;border-color:var(--ok)':''}">${S.done[x.id]?'✓':''}</span>${x.t}</button>`).join('');
+const steps=`<div class="stages"><span class="${L.st==='learn'?'on':'past'}">1. הסבר קולי</span><span class="${L.st!=='learn'?'on':''}">2. תרגילים</span></div>`;
+let html;
+if(L.st==='learn'){const n=t.c.length,ch=t.c[L.c],last=L.c===n-1;
+ const dots=Array.from({length:n},(_,i)=>`<i class="${i===L.c?'on':i<L.c?'past':''}"></i>`).join('');
+ html=`${steps}<div class="mute" style="font-size:14px">${t.t} · כרטיס ${L.c+1} מתוך ${n}</div><div class="dots">${dots}</div>
+ <div class="vbar${speaking?' on':''}" id="vbar"><button class="pri" data-say="card" id="vplay">▶ השמע את הכרטיס</button><button id="vall">▶▶ השמע את כל ההסבר ברצף</button><button id="vstop">■ עצור</button>
+ <label class="mute" style="font-size:14px">מהירות <select id="vrate">${rates.map(([r,l])=>`<option value="${r}" ${Math.abs(S.rate-r)<.01?'selected':''}>${l}</option>`).join('')}</select></label></div>${voiceNote()}
+ <h3>${ch.h}</h3><div class="body">${ch.b}</div>
+ <div class="nav2"><button id="lprev" ${L.c===0?'disabled':''}>הקודם</button>${last?`<button class="pri" id="lprac">סיימתי להקשיב – לתרגילים (${Q.filter(q=>q.c===t.id).length})</button>`:'<button class="pri" id="lnext">הבא</button>'}</div>`}
+else if(L.pi<L.pq.length){const q=L.pq[L.pi],N=L.pq.length;
+ html=`${steps}<div class="row" style="justify-content:space-between"><span class="mute" style="font-size:14px">${t.t} · שאלה ${L.pi+1} מתוך ${N}</span><span class="stat">${L.ps} נכונות</span></div>
+ <div class="dots">${L.pq.map((_,i)=>`<i class="${i===L.pi?'on':i<L.pi?'past':''}"></i>`).join('')}</div>
+ <p class="big" style="font-size:1.2em;margin:.3em 0">${q.q}</p><div class="row" style="margin-bottom:8px"><button data-say="q" id="pread">🔊 הקרא את השאלה</button></div>
+ <div class="opts">${L.po.map((x,i)=>`<button data-o="${i}" class="${L.pa!==null?(x.r?'right':(i===L.pa?'wrong':'')):''}" ${L.pa!==null?'disabled':''}>${x.o}</button>`).join('')}</div>
+ ${L.pa===null?'':`<div class="fb ${L.po[L.pa].r?'good':'no'}"><b>${L.po[L.pa].r?'נכון!':'התשובה: '+q.o[0]}</b><p>${q.e}</p><button data-say="e" id="pexp">🔊 הקרא את ההסבר</button></div><div class="nav2"><span></span><button class="pri" id="pnext">${L.pi<N-1?'לשאלה הבאה':'לתוצאות'}</button></div>`}
+ <div class="nav2" style="margin-top:6px"><button id="pback">חזרה להסבר</button><span></span></div>`}
+else{const N=L.pq.length,pct=Math.round(L.ps/N*100),ok=pct>=70;
+ html=`${steps}<h3>${L.ps} מתוך ${N} נכונות (${pct}%)</h3><p class="big">${ok?'מעולה! הנושא סומן כנושא שסיימת.':'עוד לא 70%. כדאי להקשיב שוב להסבר, ואז לנסות שוב רק את הטעויות.'}</p>
+ ${L.pw.length?`<h3>לחזור על:</h3>${L.pw.map(q=>`<div class="ex"><b>${q.q}</b><br>תשובה: ${q.o[0]}<br><span class="mute">${q.e}</span></div>`).join('')}`:''}
+ <div class="nav2" style="flex-wrap:wrap;gap:8px">${L.pw.length?'<button id="pwrong">שוב רק את הטעויות</button>':''}<button id="pagain">סבב חדש</button><button id="pback">חזרה להסבר</button>${L.t<T.length-1?'<button class="pri" id="ptopic">לנושא הבא</button>':'<button class="pri" id="pquiz">למבחן המעורב</button>'}</div>`}
+$('#lcard').innerHTML=html;setSayBtn()};
+$('#side').onclick=e=>{const b=e.target.closest('button');if(!b)return;openTopic(+b.dataset.i);renderLearn()};
+$('#lcard').onchange=e=>{if(e.target.id==='vrate'){S.rate=+e.target.value;save();toast('המהירות תשתנה מהמשפט הבא')}};
+$('#lcard').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const t=T[L.t];
+ if(b.id==='vplay'){L.auto=false;say(readCard(),'card');return}
+ if(b.id==='vall'){playAll();return}
+ if(b.id==='vstop'){stopSay();return}
+ if(b.id==='pread'){const q=L.pq[L.pi];say(plain(q.q)+'. האפשרויות: '+L.po.map((x,i)=>`${'אבגד'[i]}: ${plain(x.o)}`).join('. '),'q');return}
+ if(b.id==='pexp'){say(plain(L.pq[L.pi].e),'e');return}
+ if(b.id==='lprev'){stopSay();L.c--}
+ else if(b.id==='lnext'){stopSay();L.c++}
+ else if(b.id==='lprac')startPrac();
+ else if(b.id==='pnext'){stopSay();L.pi++;newP();if(L.pi>=L.pq.length&&Math.round(L.ps/L.pq.length*100)>=70&&!S.done[t.id]){S.done[t.id]=1;addXP(20,'סיימת נושא')}}
+ else if(b.id==='pback'){openTopic(L.t)}
+ else if(b.id==='pagain')startPrac();
+ else if(b.id==='pwrong')startPrac(shuf(L.pw));
+ else if(b.id==='ptopic')openTopic(L.t+1);
+ else if(b.id==='pquiz'){location.hash='quiz';return}
+ else if(b.dataset.o!==undefined&&L.st==='prac'){L.pa=+b.dataset.o;if(L.po[L.pa].r){L.ps++;addXP(5,'תשובה נכונה')}else L.pw.push(L.pq[L.pi])}
+ renderLearn();$('#lcard').scrollIntoView({block:'nearest'})};
+
+/* ---------- flashcards ---------- */
+let cc='all',cur=null,flip=false;
+const deck=()=>FC.filter(f=>cc==='all'||f.c===cc);
+const pick=()=>{const d=deck();const min=Math.min(...d.map(f=>S.box[f.id]||0));let pool=d.filter(f=>(S.box[f.id]||0)<=min+1&&f!==cur);if(!pool.length)pool=d;
+ pool.sort((a,b)=>(S.box[a.id]||0)-(S.box[b.id]||0));const lim=pool.filter(f=>(S.box[f.id]||0)===(S.box[pool[0].id]||0));cur=lim[Math.floor(Math.random()*lim.length)];flip=false;drawCard()};
+const drawCard=()=>{const el=$('#flash');el.classList.toggle('back',flip);el.innerHTML=flip?`<div style="white-space:pre-line"><b>${cur.b}</b><small>ידעת? סמנו למטה</small></div>`:`<div>${cur.f}<small>${CN[cur.c]} · לחצו כדי להפוך</small></div>`;
+ const d=deck();$('#cstat').textContent=`שולט/ת: ${d.filter(f=>(S.box[f.id]||0)>=2).length} מתוך ${d.length}`};
+const cats=(el,cur,list)=>{el.innerHTML=list.map(k=>`<button data-k="${k}" aria-pressed="${k===cur}">${CN[k]||k}</button>`).join('')};
+const ccList=['all',...new Set(FC.map(f=>f.c))];
+cats($('#ccats'),cc,ccList);
+$('#ccats').onclick=e=>{const b=e.target.closest('button');if(!b)return;cc=b.dataset.k;cats($('#ccats'),cc,ccList);cur=null;pick()};
+$('#flash').onclick=()=>{flip=!flip;drawCard()};
+const yes=()=>{if(!flip){flip=true;drawCard();return}S.box[cur.id]=Math.min(3,(S.box[cur.id]||0)+1);save();addXP(2,'כרטיסייה');pick()};
+const no=()=>{if(!flip){flip=true;drawCard();return}S.box[cur.id]=0;save();pick()};
+$('#cyes').onclick=yes;$('#cno').onclick=no;
+document.addEventListener('keydown',e=>{if(view!=='cards'||e.target.closest('input,select'))return;if(e.key===' '){e.preventDefault();flip=!flip;drawCard()}else if(e.key==='1')yes();else if(e.key==='2')no()});
+
+/* ---------- match ---------- */
+const MS={'בניינים':[['כָּתַב','קל'],['נִכְתַּב','נפעל'],['דִּבֵּר','פיעל'],['דֻּבַּר','פועל'],['הִדְלִיק','הפעיל'],['הֻדְלַק','הופעל'],['הִתְלַבֵּשׁ','התפעל'],['תִּרְגֵּם','שורש מרובע']],
+'גזרות':[['יִפֹּל','פ״נ'],['הוֹשִׁיב','פ״י'],['הֵקִים','ע״ו'],['בָּנִיתִי','ל״ה'],['הֵסַבּוּ','כפולים'],['מָצָאתִי','נל״א'],['צִמְצֵם','מרובעים'],['שָׁמַרְתִּי','שלמים']],
+'שמות פעולה':[['הִדְלִיק','הַדְלָקָה'],['סִדֵּר','סִדּוּר'],['שָׁמַר','שְׁמִירָה'],['הִתְלַבֵּשׁ','הִתְלַבְּשׁוּת'],['נִשְׁבַּר','הִשָּׁבְרוּת'],['הִסְבִּיר','הַסְבָּרָה'],['דִּבֵּר','דִּבּוּר'],['הָלַךְ','הֲלִיכָה']],
+'משקלים וצורנים':[['קַטָּל','בעל מקצוע'],['קַטֶּלֶת','מחלה'],['מִקְטָלָה','מקום'],['מַקְטֵל','כלי'],['קָטִיל','אפשרות'],['־וֹן','הקטנה'],['־וּת','מושג מופשט'],['־ִי','שייכות']]};
+let mset='בניינים',tiles=[],open=[],moves=0,lock=false;
+const mList=Object.keys(MS);
+const newMatch=()=>{tiles=shuf(MS[mset].flatMap((p,i)=>[{t:p[0],p:i},{t:p[1],p:i}])).map(x=>({...x,s:'hid'}));open=[];moves=0;drawMatch()};
+const drawMatch=()=>{$('#mem').innerHTML=tiles.map((x,i)=>`<button data-i="${i}" class="${x.s}" aria-label="${x.s==='hid'?'קלף סגור':x.t}">${x.s==='hid'?'?':x.t}</button>`).join('');
+ const done=tiles.filter(x=>x.s==='ok').length/2;const best=S.best[mset];$('#mstat').textContent=`מהלכים: ${moves} · זוגות: ${done}/8${best?` · השיא שלך: ${best}`:''}`};
+cats($('#mcats'),mset,mList);
+$('#mcats').onclick=e=>{const b=e.target.closest('button');if(!b)return;mset=b.dataset.k;cats($('#mcats'),mset,mList);newMatch()};
+$('#mem').onclick=e=>{const b=e.target.closest('button');if(!b||lock)return;const x=tiles[+b.dataset.i];if(x.s!=='hid')return;x.s='open';open.push(x);
+ if(open.length===2){moves++;const [a,c]=open;if(a.p===c.p){a.s=c.s='ok';open=[];if(tiles.every(t=>t.s==='ok')){if(!S.best[mset]||moves<S.best[mset])S.best[mset]=moves;save();addXP(30,'סיימת משחק');setTimeout(()=>{$('#mstat').textContent+=' · סיימת! לחצו על הנושא כדי לשחק שוב'},50)}}
+ else{lock=true;setTimeout(()=>{a.s=c.s='hid';open=[];lock=false;drawMatch()},1000)}}
+ drawMatch()};
+
+/* ---------- table ---------- */
+const TB=[['קל','שָׁמַר','שׁוֹמֵר','יִשְׁמֹר','לִשְׁמֹר','שְׁמִירָה'],['נפעל','נִשְׁמַר','נִשְׁמָר','יִשָּׁמֵר','לְהִשָּׁמֵר','הִשָּׁמְרוּת'],['פיעל','סִדֵּר','מְסַדֵּר','יְסַדֵּר','לְסַדֵּר','סִדּוּר'],['פועל','סֻדַּר','מְסֻדָּר','יְסֻדַּר','—','—'],['הפעיל','הִדְלִיק','מַדְלִיק','יַדְלִיק','לְהַדְלִיק','הַדְלָקָה'],['הופעל','הֻדְלַק','מֻדְלָק','יֻדְלַק','—','—'],['התפעל','הִתְלַבֵּשׁ','מִתְלַבֵּשׁ','יִתְלַבֵּשׁ','לְהִתְלַבֵּשׁ','הִתְלַבְּשׁוּת']];
+const TH=['בניין','עבר (הוא)','הווה (הוא)','עתיד (הוא)','שם הפועל','שם הפעולה'];
+let hide=new Set(),checked=false;
+const newTable=n=>{const cells=[];TB.forEach((r,i)=>r.forEach((v,j)=>{if(j>0&&v!=='—')cells.push(i+'-'+j)}));hide=new Set(shuf(cells).slice(0,n));checked=false;drawTable(false)};
+const drawTable=show=>{$('#tbl').innerHTML=`<thead><tr>${TH.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${TB.map((r,i)=>`<tr>${r.map((v,j)=>j===0?`<td>${B(i+1,v)}</td>`:hide.has(i+'-'+j)?`<td><input data-k="${i}-${j}" aria-label="${r[0]} – ${TH[j]}" ${show?`value="${v}"`:''}></td>`:`<td>${v}</td>`).join('')}</tr>`).join('')}</tbody>`;$('#tbstat').textContent=''};
+$('#tbeasy').onclick=()=>newTable(7);$('#tbhard').onclick=()=>newTable(16);
+$('#tbshow').onclick=()=>{document.querySelectorAll('#tbl input').forEach(inp=>{const [i,j]=inp.dataset.k.split('-');inp.value=TB[i][j];inp.className='good'})};
+$('#tbcheck').onclick=()=>{let ok=0,all=0;document.querySelectorAll('#tbl input').forEach(inp=>{const [i,j]=inp.dataset.k.split('-');all++;const g=inp.value.trim()&&norm(inp.value)===norm(TB[i][j]);inp.className=g?'good':'no';if(g)ok++});
+ $('#tbstat').textContent=`${ok} מתוך ${all} נכונים`;if(!checked&&ok){addXP(ok*3,'טבלת בניינים');checked=true}};
+
+/* ---------- quiz ---------- */
+let qc='mix',QL=[],qi=0,qs=0,streak=0,qans=null,qopts=[],wrong=[],hint=false;
+const qList=['mix',...new Set(Q.map(q=>q.c))];CN.mix='מעורב (10)';
+const startQuiz=(list)=>{QL=list||(qc==='mix'?shuf(Q).slice(0,10):shuf(Q.filter(q=>q.c===qc)));qi=0;qs=0;streak=0;wrong=[];newQ();};
+const newQ=()=>{qans=null;hint=false;if(QL[qi])qopts=shuf(QL[qi].o.map((o,i)=>({o,r:i===0})));drawQ()};
+const drawQ=()=>{const el=$('#qcard');
+ if(qi>=QL.length){const pct=Math.round(qs/QL.length*100);el.innerHTML=`<h3>סיימת! ${qs} מתוך ${QL.length}</h3><p class="big">${pct>=80?'מצוין – את/ה מוכן/ה':pct>=50?'יפה! עוד סבב קטן ותהיה/י שם':'זה בסדר – עכשיו יודעים מה לחזק'}</p>${wrong.length?`<h3>לחזור על:</h3>${wrong.map(q=>`<div class="ex"><b>${q.q}</b><br>תשובה: ${q.o[0]}<br><span class="mute">${q.e}</span></div>`).join('')}`:''}<div class="nav2"><button class="pri" id="qagain">סבב חדש</button>${wrong.length?'<button id="qwrong">שוב רק את הטעויות</button>':''}</div>`;return}
+ const q=QL[qi];
+ el.innerHTML=`<div class="row" style="justify-content:space-between"><span class="mute">שאלה ${qi+1} מתוך ${QL.length} · ${CN[q.c]}</span><span class="stat">${qs} נכונות${streak>=3?` · רצף ${streak}!`:''}</span></div><div class="dots">${QL.map((_,i)=>`<i class="${i===qi?'on':i<qi?'past':''}"></i>`).join('')}</div>
+ <p class="big" style="font-size:1.25em;margin:.3em 0">${q.q}</p><div class="row" style="margin-bottom:8px"><button data-say="qq" id="qread">🔊 הקרא את השאלה</button></div>
+ <div class="opts">${qopts.map((x,i)=>`<button data-o="${i}" class="${qans!==null?(x.r?'right':(i===qans?'wrong':'')):''}" ${qans!==null?'disabled':''}>${x.o}</button>`).join('')}</div>
+ ${qans===null?(hint?`<div class="tip">רמז: ${HINT[q.c]}</div>`:'<button id="qhint">רמז</button>'):`<div class="fb ${qopts[qans].r?'good':'no'}"><b>${qopts[qans].r?'נכון!':'התשובה: '+q.o[0]}</b><p>${q.e}</p></div><div class="nav2"><span></span><button class="pri" id="qnext">${qi<QL.length-1?'לשאלה הבאה':'לתוצאות'}</button></div>`}`};
+cats($('#qcats'),qc,qList);
+$('#qcats').onclick=e=>{const b=e.target.closest('button');if(!b)return;qc=b.dataset.k;cats($('#qcats'),qc,qList);startQuiz()};
+$('#qcard').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;
+ if(b.id==='qread'){say(plain(QL[qi].q)+'. האפשרויות: '+qopts.map((x,i)=>`${'אבגד'[i]}: ${plain(x.o)}`).join('. '),'qq')}
+ else if(b.id==='qhint'){hint=true;drawQ()}
+ else if(b.id==='qnext'){stopSay();qi++;newQ()}
+ else if(b.id==='qagain')startQuiz();
+ else if(b.id==='qwrong')startQuiz(shuf(wrong));
+ else if(b.dataset.o!==undefined){qans=+b.dataset.o;if(qopts[qans].r){qs++;streak++;addXP(hint?3:5,streak>=3?`רצף ${streak}`:'תשובה נכונה')}else{streak=0;wrong.push(QL[qi])}drawQ()}};
+
+/* ---------- summary ---------- */
+$('#sum').innerHTML=`<div class="grid2">${T.map(t=>`<details class="card" style="min-height:0"><summary style="cursor:pointer"><h3 style="display:inline">${t.t}</h3></summary>${t.c.map(c=>`<h3 style="margin-top:14px;font-size:17px">${c.h}</h3>${c.b}`).join('')}</details>`).join('')}</div>`;
+$('#sum').querySelector('.grid2').style.gridTemplateColumns='minmax(0,1fr)';
+
+/* ---------- timer ---------- */
+let tLen=600,tLeft=600,tRun=false,tI,bI;
+const fmt=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
+const drawT=()=>{$('#tleft').textContent=fmt(tLeft);$('#ring').style.setProperty('--p',(100-tLeft/tLen*100)+'%');$('#tgo').textContent=tRun?'השהה':'התחל'};
+$('#tmin').onchange=e=>{tLen=tLeft=+e.target.value*60;tRun=false;clearInterval(tI);drawT()};
+$('#tgo').onclick=()=>{tRun=!tRun;clearInterval(tI);if(tRun)tI=setInterval(()=>{tLeft--;if(tLeft<=0){clearInterval(tI);tRun=false;tLeft=tLen;addXP(15,'סבב מיקוד הושלם');brk()}drawT()},1000);drawT()};
+const brk=()=>{let b=180;$('#over').classList.add('on');$('#brk').textContent=fmt(b);clearInterval(bI);bI=setInterval(()=>{b--;$('#brk').textContent=b>0?fmt(b):'אפשר לחזור!';if(b<=0)clearInterval(bI)},1000)};
+$('#bdone').onclick=()=>{clearInterval(bI);$('#over').classList.remove('on')};
+
+/* ---------- toggles ---------- */
+const tog=(id,cls,key)=>{const b=$(id);const set=v=>{document.body.classList.toggle(cls,v);b.setAttribute('aria-pressed',v)};
+ let v=false;try{v=localStorage.getItem(key)==='1'}catch(e){}set(v);b.onclick=()=>{v=!v;set(v);try{localStorage.setItem(key,v?'1':'0')}catch(e){}}};
+tog('#tfocus','focus','lashon11-focus');tog('#tbig','big','lashon11-big');
+
+/* ---------- router ---------- */
+let view='home';
+const route=()=>{stopSay();const h=location.hash.slice(1);view=['home','learn','cards','match','table','quiz','sum'].includes(h)?h:'home';
+ document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+view));
+ document.querySelectorAll('nav.tabs a').forEach(a=>{if(a.getAttribute('href')==='#'+view)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ if(view==='home')renderHome();if(view==='learn')renderLearn();if(view==='cards'&&!cur)pick();if(view==='match'&&!tiles.length)newMatch();if(view==='table'&&!hide.size)newTable(7);if(view==='quiz'&&!QL.length)startQuiz();
+ scrollTo(0,0)};
+addEventListener('hashchange',route);
+renderXP();drawM();loopM();drawT();route();
+}
+</script>
+</body>
+</html>
